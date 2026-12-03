@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+
+npx lint-staged
+
+local_branch="$(git rev-parse --abbrev-ref HEAD)"
+valid_branch_regex="^(feature|fix|hotfix|improvement|library)/(TAE|QE)-[0-9]{1,5}_[A-Za-z0-9._-]+$"
+
+message="Invalid branch name: $local_branch
+Expected format: $valid_branch_regex"
+
+if [[ ! $local_branch =~ $valid_branch_regex ]]; then
+    echo "$message"
+    exit 1
+fi
+
+exit 0
